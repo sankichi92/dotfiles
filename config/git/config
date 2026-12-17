@@ -15,14 +15,17 @@
 [rebase]
 	autostash = true
 	autosquash = true
-[credential]
-	helper =
-	helper = /usr/local/bin/git-credential-manager
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
 [includeIf "hasconfig:remote.*.url:https://github.com/sankichi92/**"]
 	path = sankichi92.gitconfig
 [includeIf "hasconfig:remote.*.url:https://github.com/arkedge/**"]
